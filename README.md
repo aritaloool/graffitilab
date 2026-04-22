@@ -1,0 +1,1 @@
+Graffitilab es una web creada para usuarios que quieren probar diferentes grosores de boquillas de aerosoles antes de salir a la calle a rayar, la web busca facilitar la idea previa que se tiene en la mente de los grafitis
