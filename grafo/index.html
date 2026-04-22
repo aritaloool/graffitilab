@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraffitiLab — Spray & Create</title>
+  <meta name="description" content="Simula el arte del grafiti con boquillas reales. Prueba distintos grosores de spray y crea tu obra maestra urbana." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-text">GraffitiLab</span>
+    </div>
+    <div class="header-actions">
+      <button id="btn-undo" class="btn-icon" title="Deshacer (Ctrl+Z)">↩</button>
+      <button id="btn-clear" class="btn-icon danger" title="Limpiar lienzo">🗑</button>
+      <button id="btn-save" class="btn-icon success" title="Guardar imagen">💾</button>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <!-- Sidebar izquierdo: herramientas -->
+    <aside class="sidebar left-sidebar">
+      <!-- Sección de colores -->
+      <section class="panel" id="panel-colors">
+        <h2 class="panel-title">COLORES</h2>
+        <div class="color-grid" id="color-grid"></div>
+        <div class="custom-color-row">
+          <label class="custom-color-label" for="custom-color">Personalizado</label>
+          <input type="color" id="custom-color" value="#c0392b" />
+        </div>
+        <div class="color-preview-row">
+          <div class="color-swatch-large" id="current-color-swatch"></div>
+          <div class="opacity-control">
+            <label>Opacidad <span id="opacity-val">90</span>%</label>
+            <input type="range" id="opacity-slider" min="10" max="100" value="90" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Presión del spray -->
+      <section class="panel" id="panel-pressure">
+        <h2 class="panel-title">PRESIÓN</h2>
+        <div class="pressure-buttons">
+          <button class="pressure-btn" data-pressure="low" title="Baja presión — efecto difuso">
+            <div class="pressure-icon low"></div>
+            <span>Baja</span>
+          </button>
+          <button class="pressure-btn active" data-pressure="medium" title="Presión media — equilibrado">
+            <div class="pressure-icon medium"></div>
+            <span>Media</span>
+          </button>
+          <button class="pressure-btn" data-pressure="high" title="Alta presión — concentrado">
+            <div class="pressure-icon high"></div>
+            <span>Alta</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Modo -->
+      <section class="panel" id="panel-mode">
+        <h2 class="panel-title">MODO</h2>
+        <div class="mode-buttons">
+          <button class="mode-btn active" data-mode="spray" id="mode-spray" title="Spray">
+            <span class="mode-icon"></span> Spray
+          </button>
+          <button class="mode-btn" data-mode="erase" id="mode-erase" title="Borrador">
+            <span class="mode-icon"></span> Borrar
+          </button>
+          <button class="mode-btn" data-mode="fill" id="mode-fill" title="Relleno">
+            <span class="mode-icon"></span> Rellenar
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Canvas central -->
+    <div class="canvas-area">
+      <div class="canvas-container bg-shutter" id="canvas-container">
+        <canvas id="graffiti-canvas"></canvas>
+        <div class="canvas-crosshair" id="crosshair"></div>
+      </div>
+      <!-- Barra de estado inferior -->
+      <div class="status-bar">
+        <span id="status-nozzle">Boquilla: <strong>Fat Cap</strong></span>
+        <span id="status-pos">X: 0 &nbsp; Y: 0</span>
+        <span id="status-color-name">Color: #C0392B</span>
+      </div>
+    </div>
+
+    <!-- Sidebar derecho: boquillas -->
+    <aside class="sidebar right-sidebar">
+      <section class="panel" id="panel-nozzles">
+        <h2 class="panel-title">BOQUILLAS</h2>
+        <p class="panel-subtitle">Tipos reales de spray</p>
+        <div class="nozzle-list" id="nozzle-list"></div>
+      </section>
+
+      <!-- Fondos del lienzo -->
+      <section class="panel" id="panel-backgrounds">
+        <h2 class="panel-title">FONDO</h2>
+        <div class="bg-buttons">
+          <button class="bg-btn active" data-bg="shutter" title="Persiana metálica"> Persiana</button>
+          <button class="bg-btn" data-bg="tiles"   title="Azulejos rotos">Azulejos</button>
+          <button class="bg-btn" data-bg="subway"  title="Vagón de metro NYC">Ladrillos</button>
+          <button class="bg-btn" data-bg="truck"   title="Camión de carga">Camión</button>
+          <button class="bg-btn" data-bg="poster"  title="Caja eléctrica">Caja urb.</button>
+        </div>
+      </section>
+
+      <!-- Info de boquilla activa -->
+      <section class="panel" id="panel-nozzle-info">
+        <h2 class="panel-title">INFO</h2>
+        <div class="nozzle-info-card" id="nozzle-info-card">
+          <div class="nozzle-preview" id="nozzle-preview"></div>
+          <div class="nozzle-details" id="nozzle-details"></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Tooltip flotante -->
+  <div class="tooltip" id="tooltip"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
